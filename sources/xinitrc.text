@@ -1,0 +1,19 @@
+#!/bin/sh
+
+usermodmap=$HOME/.Xmodmap                   # switches caps and esc
+
+#setxkbmap de                               # Set keymap to de
+#setxkbmap -layout us -variant altgr-weur    # Set keymap to us with alt-gr for Umlauts
+
+if [ -f "$usermodmap" ]; then
+    xmodmap "$usermodmap"
+fi
+
+xbindkeys                                   # Activate volume keys (~/.xbindkeysrc)
+
+#feh --recursive --bg-scale --randomize ~/pictures/wallpaper/* &
+#$HOME/.fehbg &                                  # Set wallpaper
+
+#xautolock -time 10 -locker 'xlock -m rubik -size 7 -hideshuffling -cycles 4 -count 35 -erasemode no_fade +showdate -usefirst -lockdelay 5 -info ""' \
+                   -notifier 'notify-send "Lock screen in 5sec..."' -notify 5 &
+#exec spectrwm

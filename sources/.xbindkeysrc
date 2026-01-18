@@ -1,0 +1,29 @@
+"xbacklight -dec 10"
+   XF86MonBrightnessDown
+"xbacklight -inc 10"
+   XF86MonBrightnessUp
+"pulseaudio-ctl mute"
+    XF86AudioMute
+#"pulseaudio-ctl down; notify-send -h int:value:$(pulseaudio-ctl current | cut -d% -f1) 'Volume'"
+#    XF86AudioLowerVolume
+"pulseaudio-ctl down"
+    XF86AudioLowerVolume
+#"pulseaudio-ctl up ;notify-send -h int:value:$(pulseaudio-ctl current | cut -d% -f1) 'Volume'"
+#    XF86AudioRaiseVolume
+"pulseaudio-ctl up"
+    XF86AudioRaiseVolume
+#"xlock -m rubik -size 7 -hideshuffling -cycles 4 -count 35 -erasemode no_fade +showdate -usefirst -info ''" &
+"xtrlock" &
+    XF86ScreenSaver
+# sleep (works already)
+
+# disable/enable wifi software wise
+# runs something like "nmcli radio wifi off"
+"notify-send 'Toggle WIFI'"
+    XF86WLAN
+# cam/microphone - not implemented
+
+"xterm -e extend_display.sh"
+    XF86Display
+
+# play, next and previous track
